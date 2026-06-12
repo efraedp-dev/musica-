@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:transparent;
+    overflow:hidden;
+}
+
+.contenedor{
+    position:relative;
+    width:140px;
+    height:70px;
+    margin:0 auto;
+}
+
+.indicador{
+
+    position:absolute;
+
+    left:0;
+    top:50%;
+
+    transform:translateY(-50%);
+
+    font-size:22px;
+
+    color:#9c9c9c;
+
+    animation:mover 2s infinite;
+}
+
+.boton-play{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:58px;
+    height:58px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,0.92);
+
+    border:1px solid rgba(190,190,190,0.25);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,0.04);
+
+    transition:all .3s ease;
+}
+
+.boton-play:hover{
+    transform:translate(-50%,-50%) scale(1.05);
+}
+
+.icono{
+    width:18px;
+    height:18px;
+}
+
+audio{
+    display:none;
+}
+
+@keyframes mover{
+
+    0%,100%{
+        opacity:.5;
+    }
+
+    50%{
+        opacity:1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="indicador">⟶</div>
+
+    <div class="boton-play" onclick="toggleAudio()">
+
+        <svg id="playIcon" class="icono" viewBox="0 0 24 24">
+            <polygon points="8,5 20,12 8,19" fill="#555"/>
+        </svg>
+
+    </div>
+
+    <audio id="musica">
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+</div>
+
+<script>
+
+const audio=document.getElementById("musica");
+const icono=document.getElementById("playIcon");
+
+function toggleAudio(){
+
+    if(audio.paused){
+
+        audio.play().catch(e=>console.log(e));
+
+        icono.innerHTML=
+        '<rect x="6" y="5" width="4" height="14" fill="#555"/><rect x="14" y="5" width="4" height="14" fill="#555"/>';
+
+    }else{
+
+        audio.pause();
+
+        icono.innerHTML=
+        '<polygon points="8,5 20,12 8,19" fill="#555"/>';
+    }
+}
+
+audio.addEventListener("ended",function(){
+
+    icono.innerHTML=
+    '<polygon points="8,5 20,12 8,19" fill="#555"/>';
+
+});
+
+</script>
+
+</body>
+</html>
